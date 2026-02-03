@@ -1,0 +1,111 @@
+{
+    "groups": [
+      {
+        "group_id": "group-1",
+        "group_name": "Internet Service",
+        "type_id": "internet",
+        "description": "인터넷 서비스 그룹"
+      },
+      {
+        "group_id": "group-2",
+        "group_name": "Security Service",
+        "type_id": "security",
+        "description": "보안 서비스 그룹"
+      },
+      {
+        "group_id": "group-3",
+        "group_name": "Monitoring Service",
+        "type_id": "monitoring",
+        "description": "모니터링 서비스 그룹"
+      }
+    ],
+    "nodes": [
+      {
+        "resource_id": "router-1",
+        "resource_name": "Cisco ISR 4451-X",
+        "resource_type": "Router",
+        "status": "Normal",
+        "group_id": "group-1"
+      },
+      {
+        "resource_id": "switch-1",
+        "resource_name": "Cisco Catalyst 9300",
+        "resource_type": "Switch",
+        "status": "Normal",
+        "group_id": "group-1"
+      },
+      {
+        "resource_id": "firewall-1",
+        "resource_name": "Palo Alto PA-5220",
+        "resource_type": "Firewall",
+        "status": "Error",
+        "group_id": "group-1"
+      },
+      {
+        "resource_id": "firewall-2",
+        "resource_name": "Fortinet FortiGate 600E",
+        "resource_type": "Firewall",
+        "status": "Normal",
+        "group_id": "group-2"
+      },
+      {
+        "resource_id": "security-server-1",
+        "resource_name": "Dell EMC PowerEdge R740",
+        "resource_type": "Server",
+        "status": "Error",
+        "group_id": "group-2"
+      },
+      {
+        "resource_id": "monitoring-server-1",
+        "resource_name": "HPE ProLiant DL380 Gen10",
+        "resource_type": "Server",
+        "status": "Normal",
+        "group_id": "group-3"
+      },
+      {
+        "resource_id": "independent-node-1",
+        "resource_name": "Arista 7500R",
+        "resource_type": "Router",
+        "status": "Normal"
+      },
+      {
+        "resource_id": "independent-node-2",
+        "resource_name": "Juniper MX204",
+        "resource_type": "Router",
+        "status": "Error"
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge-1",
+        "source_node_id": "router-1",
+        "target_node_id": "switch-1",
+        "connection_type": "TCP"
+      },
+      {
+        "edge_id": "edge-2",
+        "source_node_id": "switch-1",
+        "target_node_id": "firewall-1",
+        "connection_type": "TCP"
+      },
+      {
+        "edge_id": "edge-3",
+        "source_node_id": "firewall-2",
+        "target_node_id": "security-server-1",
+        "connection_type": "Port 443"
+      },
+      {
+        "edge_id": "edge-4",
+        "source_node_id": "switch-1",
+        "target_node_id": "monitoring-server-1",
+        "connection_type": "Binding"
+      },
+      {
+        "edge_id": "edge-5",
+        "source_node_id": "independent-node-1",
+        "target_node_id": "switch-1",
+        "connection_type": "TCP"
+      }
+    ]
+  }
+  
